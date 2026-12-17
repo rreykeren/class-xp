@@ -250,6 +250,29 @@
       text-decoration: underline;
     }
 
+    .shot-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #0b1324;
+    }
+
+    .shot-card figcaption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -328,6 +351,39 @@
             QR pairing, reset token) serta pemeriksaan <strong>Build Authenticity</strong> untuk memastikan keaslian APK.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="card" id="galeri">
+      <h2>Cuplikan Tampilan XP-Class</h2>
+      <p style="margin-bottom: 14px;">
+        Berikut cuplikan antarmuka launcher XP-Class di perangkat Android TV beserta widget dan menu remote.
+      </p>
+      <div class="grid-3">
+        <figure class="shot-card">
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Start%20Menu%20gaya%20XP.webp" alt="Tampilan Start Menu gaya XP di XP-Class" loading="lazy" />
+          <figcaption>Menu Start klasik, daftar aplikasi TV, dan pintasan kustomisasi XP.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/tampilan%20utama-widget%20open.webp" alt="Desktop XP-Class dengan widget aktif" loading="lazy" />
+          <figcaption>Widget layar aktif: jadwal sholat, kalender, winamp, sepak bola, catatan tempel, dan cuaca.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Tmpilan%20Pemutar%20Radio%20dan%20Mp3.webp" alt="Pemutar radio dan MP3 gaya Winamp di XP-Class" loading="lazy" />
+          <figcaption>Pemutar radio streaming dan MP3 bergaya Winamp di desktop dan taskbar.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Klasemen%20Sepakbola%20full%20layar.png" alt="Pusat sepak bola dan klasemen liga di XP-Class" loading="lazy" />
+          <figcaption>Pusat sepak bola dengan klasemen liga, jadwal/hasil, dan analisis AI.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Web%20server%20Remote.png" alt="Pengaturan server XP Remote WiFi dan WebSocket" loading="lazy" />
+          <figcaption>Kontrol server XP Remote (WiFi/WebSocket), QR pairing, dan kontrol lintas aplikasi.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Fitur%20Keaslian%20Aplikasi.png" alt="Informasi versi dan verifikasi keaslian build XP-Class" loading="lazy" />
+          <figcaption>Informasi versi paket dan pemeriksaan keaslian build / SHA-256.</figcaption>
+        </figure>
       </div>
     </section>
 
