@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XP-Class — Android TV Launcher &amp; Companion Remote</title>
+  <title>XP-Class — Android TV Desktop Launcher &amp; Companion Remote</title>
   <style>
     :root {
-      --bg: #090f1c;
-      --surface: #111b2e;
-      --surface-alt: #16233b;
+      --bg: #080e1a;
+      --surface: #10192b;
+      --surface-alt: #152138;
+      --surface-soft: rgba(15, 23, 42, 0.72);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --accent: #38bdf8;
-      --border: #233554;
+      --border: #223452;
       --badge-bg: rgba(37, 99, 235, 0.16);
+      --pro-border: rgba(56, 189, 248, 0.36);
     }
 
     * {
@@ -30,14 +32,14 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #13223d 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #132340 0%, var(--bg) 58%);
       color: var(--text);
       line-height: 1.65;
-      padding: 28px 16px 48px;
+      padding: 28px 16px 52px;
     }
 
     .container {
-      max-width: 880px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
@@ -47,14 +49,14 @@
       border-radius: 16px;
       padding: 32px 28px;
       margin-bottom: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
     }
 
     .badge {
       display: inline-block;
       background: var(--badge-bg);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       font-size: 0.8rem;
       font-weight: 600;
       padding: 4px 12px;
@@ -63,7 +65,7 @@
     }
 
     h1 {
-      font-size: 1.9rem;
+      font-size: 1.95rem;
       line-height: 1.25;
       margin-bottom: 10px;
       letter-spacing: -0.01em;
@@ -72,7 +74,23 @@
     .lead {
       color: var(--muted);
       font-size: 1rem;
-      max-width: 68ch;
+      max-width: 72ch;
+    }
+
+    .meta-strip {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
     }
 
     .hero-actions {
@@ -87,7 +105,7 @@
       padding: 11px 18px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       text-decoration: none;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
@@ -114,9 +132,15 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 16px;
       margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
     }
 
     .card {
@@ -127,8 +151,22 @@
       margin-bottom: 20px;
     }
 
-    .grid-2 .card {
+    .grid-2 .card,
+    .grid-3 .card {
       margin-bottom: 0;
+    }
+
+    .sub-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .sub-box h3 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 6px;
     }
 
     h2 {
@@ -156,8 +194,8 @@
     }
 
     .pricing-card {
-      background: linear-gradient(145deg, #132038 0%, #0f192c 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(145deg, #13213b 0%, #0e182b 100%);
+      border: 1px solid var(--pro-border);
       border-radius: 14px;
       padding: 26px;
       margin-bottom: 20px;
@@ -187,7 +225,7 @@
       margin-top: 14px;
       padding: 12px 14px;
       border-radius: 10px;
-      background: rgba(15, 23, 42, 0.75);
+      background: var(--surface-soft);
       border: 1px dashed var(--border);
       font-size: 0.9rem;
       color: var(--muted);
@@ -223,16 +261,73 @@
 <body>
   <main class="container">
     <section class="hero">
-      <span class="badge">Perangkat Lunak Digital &bull; Android TV &amp; Companion Remote</span>
+      <span class="badge">Perangkat Lunak Digital &bull; Android TV Desktop Launcher &amp; Companion Remote</span>
       <h1>XP-Class Launcher &amp; Companion Remote</h1>
       <p class="lead">
-        Aplikasi launcher Android TV bergaya klasik lengkap dengan aplikasi pendamping remote mobile
-        untuk navigasi, kustomisasi tema, efek latar animasi, dan catatan layar.
+        Launcher desktop bergaya klasik untuk Android TV dengan menu Start, taskbar, widget layar interaktif,
+        pemutar radio/MP3 gaya Winamp, pusat sepak bola &amp; analisis AI, jadwal sholat, catatan tempel,
+        serta kendali jarak jauh lewat web maupun aplikasi pendamping HP.
       </p>
+      <div class="meta-strip">
+        <span class="chip">Paket: com.classoff.xplauncher</span>
+        <span class="chip">Rilis Terpantau: v1.0.31 (Build 31)</span>
+        <span class="chip">Verifikasi Keaslian Rilis (SHA-256)</span>
+      </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#lisensi">Info Lisensi PRO</a>
+        <a class="btn btn-primary" href="#lisensi">Lisensi PRO (Rp26.000)</a>
+        <a class="btn btn-secondary" href="#fitur">Daftar Fitur</a>
         <a class="btn btn-secondary" href="#aktivasi">Cara Aktivasi</a>
         <a class="btn btn-secondary" href="#kontak">Kontak Resmi</a>
+      </div>
+    </section>
+
+    <section class="card" id="fitur">
+      <h2>Fitur Utama XP-Class</h2>
+      <div class="grid-3" style="margin-bottom: 16px;">
+        <div class="sub-box">
+          <h3>Antarmuka Desktop &amp; Start Menu</h3>
+          <p>
+            Pengalaman desktop klasik dengan tombol <strong>Start</strong>, pintasan aplikasi favorit di taskbar,
+            daftar semua aplikasi, pengelolaan taskbar, serta opsi jadikan launcher bawaan TV.
+          </p>
+        </div>
+        <div class="sub-box">
+          <h3>Kustomisasi Tema, Wallpaper &amp; Ikon</h3>
+          <p>
+            Pengaturan <strong>Properti Tampilan &amp; Kustomisasi XP</strong> meliputi pilihan tema (termasuk XP Blue,
+            Noir, Zune Orange, dan Silver), wallpaper statis/animasi, ikon, widget, dan pemilihan kota widget.
+          </p>
+        </div>
+        <div class="sub-box">
+          <h3>Pemutar Radio &amp; MP3 (Winamp)</h3>
+          <p>
+            Pemutar audio bergaya Winamp di layar TV dan taskbar dengan indikator status putar, kontrol play/pause/stop,
+            daftar stasiun radio &amp; playlist, equalizer, serta pemutaran URL/streaming.
+          </p>
+        </div>
+        <div class="sub-box">
+          <h3>Pusat Sepak Bola &amp; Analisis AI</h3>
+          <p>
+            Pantau klasemen liga, jadwal &amp; hasil pertandingan, serta ringkasan analisis taktis AI (Gemini) untuk
+            berbagai kompetisi seperti BRI Liga 1, Champions League, Europa League, Premier League, Serie A, La Liga,
+            Bundesliga, dan Ligue 1.
+          </p>
+        </div>
+        <div class="sub-box">
+          <h3>Widget Layar &amp; Catatan Tempel</h3>
+          <p>
+            Widget interaktif di desktop TV mencakup <strong>Jadwal Sholat</strong>, <strong>Kalender</strong>,
+            <strong>Cuaca</strong>, <strong>Live Sepak Bola</strong>, dan <strong>Catatan Tempel (Sticky Notes)</strong>
+            yang dapat ditambah atau dikirim dari HP.
+          </p>
+        </div>
+        <div class="sub-box">
+          <h3>XP Remote (Web &amp; APK) + Keaslian Rilis</h3>
+          <p>
+            Kendali WiFi via server lokal &amp; WebSocket (D-Pad, touchpad/kursor, kirim teks, kontrol lintas aplikasi,
+            QR pairing, reset token) serta pemeriksaan <strong>Build Authenticity</strong> untuk memastikan keaslian APK.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -240,18 +335,19 @@
       <div class="card">
         <h2>Fitur Versi Gratis</h2>
         <ul>
-          <li><strong>Launcher Utama:</strong> Tampilan antarmuka klasik dan akses aplikasi dasar di Android TV.</li>
+          <li><strong>Launcher &amp; Start Menu:</strong> Navigasi desktop klasik, pintasan aplikasi, dan akses daftar aplikasi TV.</li>
           <li><strong>Tema Standar:</strong> Dukungan tema bawaan (XP Blue dan Noir).</li>
-          <li><strong>Kontrol Dasar:</strong> Navigasi remote standar serta pemutar audio/radio bawaan.</li>
+          <li><strong>Audio &amp; Widget Dasar:</strong> Pemutar radio/MP3 bergaya Winamp, cuaca, kalender, jadwal sholat, dan sepak bola.</li>
+          <li><strong>Remote &amp; Verifikasi Rilis:</strong> Kontrol dasar via WiFi/WebSocket serta pengecekan keaslian build aplikasi.</li>
         </ul>
       </div>
       <div class="card">
         <h2>Fitur Lisensi PRO</h2>
         <ul>
           <li><strong>Tema Tambahan:</strong> Akses penuh ke tema PRO (Zune Orange dan Silver).</li>
-          <li><strong>Live Wallpaper &amp; Efek:</strong> Dukungan efek latar animasi dan pengaturan lanjutan.</li>
-          <li><strong>Remote &amp; Touchpad Lanjutan:</strong> Kendali lintas aplikasi, touchpad, dan pengiriman teks.</li>
-          <li><strong>Sticky Notes Tanpa Batas:</strong> Tambah catatan layar tanpa batasan kuota versi gratis.</li>
+          <li><strong>Live Wallpaper &amp; Efek:</strong> Efek latar animasi/bergerak lanjutan serta opsi kustomisasi tampilan penuh.</li>
+          <li><strong>Kontrol Remote &amp; Lintas Aplikasi:</strong> Kendali D-Pad, touchpad/kursor, kirim teks, dan kontrol lintas aplikasi lebih leluasa.</li>
+          <li><strong>Catatan Tempel Tanpa Batas:</strong> Buat dan kirim catatan layar tanpa batasan kuota versi gratis.</li>
         </ul>
       </div>
     </section>
@@ -274,7 +370,7 @@
     <section class="card" id="aktivasi">
       <h2>Alur Aktivasi Lisensi</h2>
       <ul>
-        <li><strong>1. Catat Device ID:</strong> Buka aplikasi XP-Class di perangkat Android TV lalu salin <em>Device ID</em> yang tampil.</li>
+        <li><strong>1. Catat Device ID:</strong> Buka aplikasi XP-Class di perangkat Android TV lalu catat <em>Device ID</em> yang tampil.</li>
         <li><strong>2. Lakukan Pembayaran:</strong> Selesaikan pembayaran lisensi PRO sebesar <strong>Rp26.000</strong> dan sertakan <em>Device ID</em> TV Anda.</li>
         <li><strong>3. Verifikasi &amp; Aktif:</strong> Setelah pembayaran terverifikasi, lisensi PRO diaktifkan untuk perangkat tersebut.</li>
       </ul>
