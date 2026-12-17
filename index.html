@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XP-Class — Android TV Desktop Launcher &amp; Companion Remote</title>
+  <title>Class-XP — Android TV Desktop Launcher &amp; Companion Remote</title>
   <style>
     :root {
       --bg: #080e1a;
@@ -18,6 +18,11 @@
       --border: #223452;
       --badge-bg: rgba(37, 99, 235, 0.16);
       --pro-border: rgba(56, 189, 248, 0.36);
+      --warn-bg: rgba(245, 158, 11, 0.08);
+      --warn-border: rgba(245, 158, 11, 0.32);
+      --discount-bg: rgba(16, 185, 129, 0.16);
+      --discount-text: #34d399;
+      --discount-border: rgba(16, 185, 129, 0.36);
     }
 
     * {
@@ -35,21 +40,97 @@
       background: radial-gradient(circle at top, #132340 0%, var(--bg) 58%);
       color: var(--text);
       line-height: 1.65;
-      padding: 28px 16px 52px;
+      padding: 20px 16px 52px;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(16, 25, 43, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .nav-links a.nav-pro {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 6px 14px;
+    }
+
+    .nav-links a.nav-pro:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
     }
 
     .hero {
       background: linear-gradient(145deg, var(--surface) 0%, var(--surface-alt) 100%);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 32px 28px;
+      padding: 28px;
       margin-bottom: 20px;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .badge {
@@ -57,24 +138,32 @@
       background: var(--badge-bg);
       color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.32);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: 1.95rem;
-      line-height: 1.25;
+      font-size: 2rem;
+      line-height: 1.22;
       margin-bottom: 10px;
       letter-spacing: -0.01em;
     }
 
+    .tagline {
+      color: var(--accent);
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
     .lead {
       color: var(--muted);
-      font-size: 1rem;
-      max-width: 72ch;
+      font-size: 0.98rem;
+      max-width: 65ch;
     }
 
     .meta-strip {
@@ -85,7 +174,7 @@
     }
 
     .chip {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -97,15 +186,38 @@
       margin-top: 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .hero-visual {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b1324;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-visual figcaption {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
     }
 
     .btn {
       display: inline-block;
-      padding: 11px 18px;
+      padding: 10px 18px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       text-decoration: none;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
@@ -164,25 +276,26 @@
     }
 
     .sub-box h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text);
       margin-bottom: 6px;
     }
 
     h2 {
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       margin-bottom: 12px;
+      color: var(--text);
     }
 
     p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
-    ul {
+    ul, ol {
       padding-left: 20px;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     li {
@@ -205,8 +318,14 @@
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin: 10px 0 8px;
+    }
+
+    .price-old {
+      font-size: 1.25rem;
+      color: var(--muted);
+      text-decoration: line-through;
     }
 
     .price {
@@ -215,10 +334,23 @@
       color: #ffffff;
     }
 
+    .discount-badge {
+      display: inline-block;
+      background: var(--discount-bg);
+      color: var(--discount-text);
+      border: 1px solid var(--discount-border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transform: translateY(-2px);
+    }
+
     .price-note {
       color: var(--accent);
       font-size: 0.92rem;
       font-weight: 600;
+      width: 100%;
     }
 
     .status-box {
@@ -229,6 +361,18 @@
       border: 1px dashed var(--border);
       font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .warn-card {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .warn-card h2 {
+      color: #fcd34d;
     }
 
     .contact-list {
@@ -279,34 +423,62 @@
       font-size: 0.85rem;
       margin-top: 28px;
     }
+
+    .footer-disclaimer {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 76ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
   </style>
 </head>
 <body>
   <main class="container">
+    <header class="topbar">
+      <a class="brand" href="#">Class-<span>XP</span></a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a>
+        <a href="#sistem-minimum">Sistem Minimum</a>
+        <a href="#cara-install">Cara Install</a>
+        <a href="#kontak">Kontak</a>
+        <a class="nav-pro" href="#lisensi">Class-XP Pro</a>
+      </nav>
+    </header>
+
     <section class="hero">
-      <span class="badge">Perangkat Lunak Digital &bull; Android TV Desktop Launcher &amp; Companion Remote</span>
-      <h1>XP-Class Launcher &amp; Companion Remote</h1>
-      <p class="lead">
-        Launcher desktop bergaya klasik untuk Android TV dengan menu Start, taskbar, widget layar interaktif,
-        pemutar radio/MP3 gaya Winamp, pusat sepak bola &amp; analisis AI, jadwal sholat, catatan tempel,
-        serta kendali jarak jauh lewat web maupun aplikasi pendamping HP.
-      </p>
-      <div class="meta-strip">
-        <span class="chip">Paket: com.classoff.xplauncher</span>
-        <span class="chip">Rilis Terpantau: v1.0.31 (Build 31)</span>
-        <span class="chip">Verifikasi Keaslian Rilis (SHA-256)</span>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#lisensi">Lisensi PRO (Rp26.000)</a>
-        <a class="btn btn-secondary" href="#fitur">Daftar Fitur</a>
-        <a class="btn btn-secondary" href="#aktivasi">Cara Aktivasi</a>
-        <a class="btn btn-secondary" href="#kontak">Kontak Resmi</a>
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Android TV Desktop Launcher &amp; Companion Remote</span>
+          <h1>Class-XP Launcher &amp; Companion Remote</h1>
+          <p class="tagline">&ldquo;Always in Memory&rdquo;</p>
+          <p class="lead">
+            Launcher desktop bergaya klasik untuk Android TV yang tegas, berkarakter, dan tetap mengutamakan performa.
+            Dilengkapi menu Start, taskbar, widget layar interaktif, pemutar radio/MP3 gaya Winamp, info sepak bola,
+            jadwal sholat &amp; popup adzan, serta aplikasi pendamping <strong>XP-Remote</strong>.
+          </p>
+          <div class="meta-strip">
+            <span class="chip">Paket: com.classoff.xplauncher</span>
+            <span class="chip">Rilis Terpantau: v1.0.31 (Build 31)</span>
+            <span class="chip">Verifikasi Keaslian (SHA-256)</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#fitur">Lihat Fitur</a>
+            <a class="btn btn-secondary" href="#sistem-minimum">Sistem Minimum</a>
+            <a class="btn btn-secondary" href="#cara-install">Cara Install</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/tampilan%20utama-widget%20open.png" alt="Tampilan utama desktop Class-XP di Android TV" />
+          <figcaption>Tampilan utama Class-XP dengan widget jadwal sholat, kalender, Winamp, sepak bola, dan cuaca.</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="card" id="fitur">
-      <h2>Fitur Utama XP-Class</h2>
-      <div class="grid-3" style="margin-bottom: 16px;">
+      <h2>Fitur Utama Class-XP &amp; XP-Remote</h2>
+      <div class="grid-3" style="margin-bottom: 18px;">
         <div class="sub-box">
           <h3>Antarmuka Desktop &amp; Start Menu</h3>
           <p>
@@ -317,77 +489,87 @@
         <div class="sub-box">
           <h3>Kustomisasi Tema, Wallpaper &amp; Ikon</h3>
           <p>
-            Pengaturan <strong>Properti Tampilan &amp; Kustomisasi XP</strong> meliputi pilihan tema (termasuk XP Blue,
-            Noir, Zune Orange, dan Silver), wallpaper statis/animasi, ikon, widget, dan pemilihan kota widget.
+            Pilihan tema berkarakter (XP Blue, Noir, Zune Orange, dan Silver), live wallpaper adaptif yang dapat
+            disesuaikan dengan kapasitas perangkat, serta ikon yang dapat dikustomisasi.
           </p>
         </div>
         <div class="sub-box">
           <h3>Pemutar Radio &amp; MP3 (Winamp)</h3>
           <p>
-            Pemutar audio bergaya Winamp di layar TV dan taskbar dengan indikator status putar, kontrol play/pause/stop,
-            daftar stasiun radio &amp; playlist, equalizer, serta pemutaran URL/streaming.
+            Pemutar audio bergaya Winamp di layar TV dan taskbar dengan kontrol play/pause/stop, daftar stasiun radio
+            &amp; playlist, equalizer, serta pemutaran URL/streaming.
           </p>
         </div>
         <div class="sub-box">
           <h3>Pusat Sepak Bola &amp; Analisis AI</h3>
           <p>
-            Pantau klasemen liga, jadwal &amp; hasil pertandingan, serta ringkasan analisis taktis AI (Gemini) untuk
-            berbagai kompetisi seperti BRI Liga 1, Champions League, Europa League, Premier League, Serie A, La Liga,
-            Bundesliga, dan Ligue 1.
+            Pantau klasemen liga dengan tabel besar yang nyaman dibaca, jadwal &amp; hasil pertandingan, serta ringkasan
+            analisis taktis AI (Gemini) untuk berbagai kompetisi top.
           </p>
         </div>
         <div class="sub-box">
-          <h3>Widget Layar &amp; Catatan Tempel</h3>
+          <h3>Jadwal Sholat, Adzan &amp; Widget</h3>
           <p>
-            Widget interaktif di desktop TV mencakup <strong>Jadwal Sholat</strong>, <strong>Kalender</strong>,
-            <strong>Cuaca</strong>, <strong>Live Sepak Bola</strong>, dan <strong>Catatan Tempel (Sticky Notes)</strong>
-            yang dapat ditambah atau dikirim dari HP.
+            Jadwal sholat sesuai lokasi lengkap dengan <strong>popup adzan</strong> di layar, kalender, cuaca, live
+            sepak bola, dan catatan tempel (Sticky Notes).
           </p>
         </div>
         <div class="sub-box">
-          <h3>XP Remote (Web &amp; APK) + Keaslian Rilis</h3>
+          <h3>XP-Remote (3-in-1 Companion)</h3>
           <p>
-            Kendali WiFi via server lokal &amp; WebSocket (D-Pad, touchpad/kursor, kirim teks, kontrol lintas aplikasi,
-            QR pairing, reset token) serta pemeriksaan <strong>Build Authenticity</strong> untuk memastikan keaslian APK.
+            Kendali TV via WiFi/WebSocket (D-Pad, touchpad, kirim teks), alat <strong>Debloat ADB Wi-Fi</strong>,
+            serta mode <strong>MP3/M3U Player lokal otomatis</strong> di HP saat jauh dari TV (mendukung pemutaran latar belakang).
           </p>
         </div>
       </div>
-    </section>
 
-    <section class="card" id="galeri">
-      <h2>Cuplikan Tampilan XP-Class</h2>
-      <p style="margin-bottom: 14px;">
-        Berikut cuplikan antarmuka launcher XP-Class di perangkat Android TV beserta widget dan menu remote.
-      </p>
+      <h3 style="font-size: 1.05rem; margin-bottom: 10px; color: var(--text);">Cuplikan Tampilan</h3>
       <div class="grid-3">
         <figure class="shot-card">
-          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Start%20Menu%20gaya%20XP.png" alt="Tampilan Start Menu gaya XP di XP-Class" loading="lazy" />
-          <figcaption>Menu Start klasik, daftar aplikasi TV, dan pintasan kustomisasi XP.</figcaption>
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Start%20Menu%20gaya%20XP.png" alt="Tampilan Start Menu gaya XP di Class-XP" loading="lazy" />
+          <figcaption>Menu Start klasik, daftar aplikasi TV, dan pintasan kustomisasi.</figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/tampilan%20utama-widget%20open.png" alt="Desktop XP-Class dengan widget aktif" loading="lazy" />
-          <figcaption>Widget layar aktif: jadwal sholat, kalender, winamp, sepak bola, catatan tempel, dan cuaca.</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Tmpilan%20Pemutar%20Radio%20dan%20Mp3.png" alt="Pemutar radio dan MP3 gaya Winamp di XP-Class" loading="lazy" />
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Tmpilan%20Pemutar%20Radio%20dan%20Mp3.png" alt="Pemutar radio dan MP3 gaya Winamp di Class-XP" loading="lazy" />
           <figcaption>Pemutar radio streaming dan MP3 bergaya Winamp di desktop dan taskbar.</figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Klasemen%20Sepakbola%20full%20layar.png" alt="Pusat sepak bola dan klasemen liga di XP-Class" loading="lazy" />
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Klasemen%20Sepakbola%20full%20layar.png" alt="Pusat sepak bola dan klasemen liga di Class-XP" loading="lazy" />
           <figcaption>Pusat sepak bola dengan klasemen liga, jadwal/hasil, dan analisis AI.</figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Web%20server%20Remote.png" alt="Pengaturan server XP Remote WiFi dan WebSocket" loading="lazy" />
-          <figcaption>Kontrol server XP Remote (WiFi/WebSocket), QR pairing, dan kontrol lintas aplikasi.</figcaption>
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Web%20server%20Remote.png" alt="Pengaturan server XP-Remote WiFi dan WebSocket" loading="lazy" />
+          <figcaption>Kontrol server XP-Remote (WiFi/WebSocket), QR pairing, dan kontrol lintas aplikasi.</figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Fitur%20Keaslian%20Aplikasi.png" alt="Informasi versi dan verifikasi keaslian build XP-Class" loading="lazy" />
+          <img src="https://raw.githubusercontent.com/rreykeren/class-xp/main/Fitur%20Keaslian%20Aplikasi.png" alt="Informasi versi dan verifikasi keaslian build Class-XP" loading="lazy" />
           <figcaption>Informasi versi paket dan pemeriksaan keaslian build / SHA-256.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="grid-2">
+    <section class="grid-2" id="sistem-minimum">
+      <div class="card">
+        <h2>Sistem Minimum</h2>
+        <ul>
+          <li><strong>Minimal OS:</strong> Android 8.0 (Oreo) ke atas. <em>Disarankan Android 9 / 10+</em> untuk performa dan stabilitas notifikasi latar belakang terbaik.</li>
+          <li><strong>Perangkat TV (Class-XP):</strong> Android TV / Google TV / TV Box dengan navigasi D-Pad yang mendukung <em>custom launcher</em>.</li>
+          <li><strong>Perangkat HP (XP-Remote):</strong> Smartphone Android di jaringan Wi-Fi yang sama dengan TV untuk kontrol &amp; debloat (mode MP3/M3U lokal dapat dipakai offline).</li>
+          <li><strong>Koneksi &amp; Ruang:</strong> Internet aktif untuk jadwal sholat, info sepak bola, dan streaming radio; ruang penyimpanan cukup untuk file MP3/M3U dan aset kustom.</li>
+        </ul>
+      </div>
+      <div class="card" id="cara-install">
+        <h2>Cara Install</h2>
+        <ol>
+          <li><strong>Siapkan File APK:</strong> Unduh file APK resmi <strong>Class-XP</strong> (TV) dan <strong>XP-Remote</strong> (HP) dari tautan resmi.</li>
+          <li><strong>Izinkan Sumber Tidak Dikenal:</strong> Aktifkan opsi <em>Install unknown apps</em> di pengaturan Android TV/HP Anda.</li>
+          <li><strong>Pasang &amp; Atur Default:</strong> Install APK di TV (bisa lewat Flashdisk atau <em>Send Files to TV</em>), lalu buka <strong>Class-XP</strong> dan jadikan sebagai launcher bawaan bila diinginkan.</li>
+          <li><strong>Hubungkan XP-Remote:</strong> Buka menu remote di TV dan pastikan HP serta TV terhubung ke jaringan Wi-Fi yang sama untuk pairing.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="grid-2" id="lisensi">
       <div class="card">
         <h2>Fitur Versi Gratis</h2>
         <ul>
@@ -398,7 +580,7 @@
         </ul>
       </div>
       <div class="card">
-        <h2>Fitur Lisensi PRO</h2>
+        <h2>Fitur Class-XP Pro</h2>
         <ul>
           <li><strong>Tema Tambahan:</strong> Akses penuh ke tema PRO (Zune Orange dan Silver).</li>
           <li><strong>Live Wallpaper &amp; Efek:</strong> Efek latar animasi/bergerak lanjutan serta opsi kustomisasi tampilan penuh.</li>
@@ -408,17 +590,24 @@
       </div>
     </section>
 
-    <section class="pricing-card" id="lisensi">
-      <h2>Lisensi XP-Class Pro (Lifetime)</h2>
+    <section class="pricing-card" id="aktivasi">
+      <h2>Cara Aktivasi &amp; Checkout Class-XP Pro</h2>
       <div class="price-row">
+        <span class="price-old">Rp55.000</span>
         <span class="price">Rp26.000</span>
-        <span class="price-note">Sekali Bayar &bull; Per Perangkat TV</span>
+        <span class="discount-badge">Hemat 53%</span>
+        <span class="price-note">Sekali Bayar (Lifetime) &bull; Per Perangkat TV</span>
       </div>
-      <p>
-        Lisensi digital diaktifkan berdasarkan <strong>Device ID</strong> perangkat Android TV yang terdaftar.
+      <p style="margin-bottom: 12px;">
+        Lisensi digital diaktifkan berdasarkan <strong>Device ID</strong> perangkat Android TV yang terdaftar:
       </p>
-      <div class="hero-actions" style="margin-top: 16px;">
-        <a class="btn btn-primary" href="https://class-xp.myr.id/pl/lisensi-xp-class-pro-lifetime" target="_blank" rel="noopener noreferrer">Beli Lisensi PRO (Rp26.000)</a>
+      <ol style="margin-bottom: 16px;">
+        <li><strong>Catat Device ID:</strong> Buka aplikasi <strong>Class-XP</strong> di perangkat Android TV lalu catat <em>Device ID</em> yang tampil.</li>
+        <li><strong>Checkout &amp; Pembayaran:</strong> Selesaikan pembayaran lisensi PRO sebesar <strong>Rp26.000</strong> dan sertakan <em>Device ID</em> TV Anda.</li>
+        <li><strong>Verifikasi &amp; Aktif:</strong> Setelah pembayaran terverifikasi, lisensi <strong>Class-XP Pro</strong> diaktifkan untuk perangkat tersebut.</li>
+      </ol>
+      <div class="hero-actions" style="margin-top: 12px;">
+        <a class="btn btn-primary" href="https://class-xp.myr.id/pl/lisensi-xp-class-pro-lifetime" target="_blank" rel="noopener noreferrer">Checkout Class-XP Pro</a>
         <a class="btn btn-secondary" href="https://class-xp.myr.id/catalog/lisensi-xp-class-pro-lifetime" target="_blank" rel="noopener noreferrer">Lihat Halaman Katalog</a>
       </div>
       <div class="status-box">
@@ -426,19 +615,21 @@
       </div>
     </section>
 
-    <section class="card" id="aktivasi">
-      <h2>Alur Aktivasi Lisensi</h2>
+    <section class="warn-card" id="risiko">
+      <h2>Disclaimer, Identitas Desain &amp; Batas Tanggung Jawab</h2>
       <ul>
-        <li><strong>1. Catat Device ID:</strong> Buka aplikasi XP-Class di perangkat Android TV lalu catat <em>Device ID</em> yang tampil.</li>
-        <li><strong>2. Lakukan Pembayaran:</strong> Selesaikan pembayaran lisensi PRO sebesar <strong>Rp26.000</strong> dan sertakan <em>Device ID</em> TV Anda.</li>
-        <li><strong>3. Verifikasi &amp; Aktif:</strong> Setelah pembayaran terverifikasi, lisensi PRO diaktifkan untuk perangkat tersebut.</li>
+        <li><strong>Inspirasi Estetika Independen (Bukan Tiruan / Rebranding Resmi):</strong> Class-XP dan proyek terkait (termasuk XP-Remote maupun DesktopTV) merupakan perangkat lunak independen yang terinspirasi dari nuansa klasik/modern antarmuka desktop, sambil tetap mempertahankan identitas, desain, dan karakter sendiri—bukan tiruan mentah, bukan penjiplakan aset resmi, dan tidak menggunakan logo merek pihak ketiga pada tombol/elemen sistem.</li>
+        <li><strong>Tanpa Afiliasi atau Dukungan Resmi:</strong> Proyek ini tidak berafiliasi dengan, disponsori oleh, atau didukung secara resmi oleh Microsoft maupun pemilik merek/layanan pihak ketiga mana pun.</li>
+        <li><strong>Penggunaan Mandiri (Do With Your Own Risk):</strong> Pemasangan dan penggunaan aplikasi dilakukan atas keputusan serta tanggung jawab masing-masing pengguna.</li>
+        <li><strong>Fitur Debloat ADB Wi-Fi:</strong> Menonaktifkan atau menghapus paket sistem pada TV dapat memengaruhi stabilitas sistem jika salah memilih paket. Pastikan Anda memahami fungsi paket sebelum melakukan <em>debloat</em>.</li>
+        <li><strong>Layanan Pihak Ketiga &amp; Batas Tanggung Jawab:</strong> Ketersediaan URL/stream radio, data cuaca/jadwal/sepak bola, serta kompatibilitas pada tiap merek firmware TV berada di luar kendali pengembang. Pengembang tidak bertanggung jawab atas gangguan sistem, <em>bootloop</em> akibat penggunaan fitur <em>debloat</em> yang tidak tepat, atau kehilangan data di luar kendali aplikasi resmi.</li>
       </ul>
     </section>
 
     <section class="card" id="kebijakan">
       <h2>Kebijakan Layanan &amp; Pengembalian</h2>
       <p>
-        XP-Class merupakan lisensi aktivasi perangkat lunak digital yang terikat ke ID perangkat yang didaftarkan.
+        <strong>Class-XP</strong> merupakan lisensi aktivasi perangkat lunak digital yang terikat ke ID perangkat yang didaftarkan.
         Apabila terjadi kendala teknis, kesalahan aktivasi, atau status PRO belum masuk setelah pembayaran terkonfirmasi,
         silakan hubungi dukungan resmi dengan melampirkan bukti pembayaran serta <em>Device ID</em> agar dapat dibantu
         penyelesaian atau pengembalian dana sesuai ketentuan.
@@ -451,12 +642,15 @@
       <ul class="contact-list">
         <li><strong>WhatsApp:</strong> <a class="link" href="https://wa.me/6285773666274">085773666274</a></li>
         <li><strong>Email:</strong> <a class="link" href="mailto:sep.selow99@gmail.com">sep.selow99@gmail.com</a></li>
-        <li><strong>Telegram:</strong> <a class="link" href="https://t.me/oxpraggs">t.me/oxpraggs</a></li>
+        <li><strong>Telegram:</strong> <a class="link" href="https://t.me/DesktopTV" target="_blank" rel="noopener noreferrer">t.me/DesktopTV</a></li>
       </ul>
     </section>
 
     <footer>
-      &copy; 2026 XP-Class. Seluruh hak cipta dilindungi.
+      <div>&copy; 2026 Class-XP. Seluruh hak cipta dilindungi.</div>
+      <p class="footer-disclaimer">
+        Disclaimer: Class-XP adalah aplikasi independen yang terinspirasi nuansa desktop klasik dengan karakter sendiri; tidak berafiliasi dengan Microsoft maupun merek pihak ketiga lainnya, dan seluruh risiko penggunaan berada di luar tanggung jawab pengembang.
+      </p>
     </footer>
   </main>
 </body>
