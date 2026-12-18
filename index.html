@@ -316,10 +316,32 @@
 
     .price-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
       gap: 12px;
       margin: 10px 0 8px;
+      cursor: pointer;
+      user-select: none;
+      width: fit-content;
+      padding: 6px 10px;
+      margin-left: -10px;
+      border-radius: 10px;
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.45);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .price-row:hover,
+    .price-row:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .price-row.is-revealed {
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.25);
+      background: transparent;
     }
 
     .price-old {
@@ -346,11 +368,38 @@
       transform: translateY(-2px);
     }
 
+    .masked {
+      filter: blur(8px);
+      transition: filter 180ms ease;
+    }
+
+    .price-row.is-revealed .masked {
+      filter: none;
+    }
+
+    .price-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .price-row.is-revealed .price-hint {
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
     .price-note {
       color: var(--accent);
       font-size: 0.92rem;
       font-weight: 600;
       width: 100%;
+      margin-bottom: 10px;
+      display: block;
     }
 
     .status-box {
@@ -460,7 +509,7 @@
           </p>
           <div class="meta-strip">
             <span class="chip">Paket: com.classoff.xplauncher</span>
-            <span class="chip">Rilis Terpantau: v1.0.31 (Build 31)</span>
+            <span class="chip">Rilis APK: v1.0.86</span>
             <span class="chip">Verifikasi Keaslian (SHA-256)</span>
           </div>
           <div class="hero-actions">
@@ -592,12 +641,13 @@
 
     <section class="pricing-card" id="aktivasi">
       <h2>Cara Aktivasi &amp; Checkout Class-XP Pro</h2>
-      <div class="price-row">
-        <span class="price-old">Rp55.000</span>
-        <span class="price">Rp26.000</span>
-        <span class="discount-badge">Hemat 53%</span>
-        <span class="price-note">Sekali Bayar (Lifetime) &bull; Per Perangkat TV</span>
+      <div class="price-row" id="priceRow" role="button" tabindex="0" aria-expanded="false" aria-label="Klik untuk menampilkan atau menyembunyikan harga">
+        <span class="price-old masked">Rp55.000</span>
+        <span class="price masked">Rp26.000</span>
+        <span class="discount-badge masked">Hemat 53%</span>
+        <span class="price-hint" id="priceHint">Klik untuk lihat harga</span>
       </div>
+      <span class="price-note">Sekali Bayar (Lifetime) &bull; Per Perangkat TV</span>
       <p style="margin-bottom: 12px;">
         Lisensi digital diaktifkan berdasarkan <strong>Device ID</strong> perangkat Android TV yang terdaftar:
       </p>
@@ -653,5 +703,24 @@
       </p>
     </footer>
   </main>
+
+  <script>
+    const priceRow = document.getElementById('priceRow');
+    const priceHint = document.getElementById('priceHint');
+
+    function togglePrice() {
+      const open = priceRow.classList.toggle('is-revealed');
+      priceRow.setAttribute('aria-expanded', String(open));
+      priceHint.textContent = open ? 'Sembunyikan' : 'Klik untuk lihat harga';
+    }
+
+    priceRow.addEventListener('click', togglePrice);
+    priceRow.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        togglePrice();
+      }
+    });
+  </script>
 </body>
 </html>
